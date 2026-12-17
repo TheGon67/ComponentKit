@@ -25,6 +25,8 @@ import com.example.componentkit.ui.components.KitCard
 import com.example.componentkit.ui.components.KitTextField
 import com.example.componentkit.ui.components.Status
 import com.example.componentkit.ui.components.StatusChip
+import com.example.componentkit.ui.components.KitBadgedAvatar
+import com.example.componentkit.ui.components.KitSegmentedToggle
 @Composable
 fun ComponentShowcaseScreen(
     useDynamic: Boolean,
@@ -34,6 +36,8 @@ fun ComponentShowcaseScreen(
     var name by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
+    var online by rememberSaveable { mutableStateOf(true) }
+    var selectedIndex by rememberSaveable { mutableStateOf(0) }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     Scaffold(modifier = modifier) { padding ->
         Column(
@@ -78,5 +82,21 @@ fun ComponentShowcaseScreen(
                 Text("Hello, ${name.ifBlank { "student" }}! This card reads only from MaterialTheme.")
             }
         }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement =
+            Arrangement.spacedBy(12.dp)) {
+            KitBadgedAvatar(initials = name.ifBlank { "ST" }, online = online)
+            KitButton(
+                text = if (online) "Go offline" else "Go online",
+                onClick = { online = !online },
+                style = KitButtonStyle.Tonal
+            )
+        }
+        KitSegmentedToggle(
+            options = listOf("Day", "Week", "Month"),
+            selectedIndex = selectedIndex,
+            onSelect = { selectedIndex = it }
+        )
+
+
     }
 }
